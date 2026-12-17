@@ -70,7 +70,7 @@ darkMode   = "暗色模式"
 
 [search]
     title       = "搜索"
-    placeholder = "输入关键词..."
+    placeholder = "搜索文章和动态…"
     resultTitle = "#PAGES_COUNT 个结果 （用时 #TIME_SECONDS 秒）"
 
 [footer]

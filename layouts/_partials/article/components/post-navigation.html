@@ -1,0 +1,33 @@
+{{- with .GetTerms "categories" -}}
+    {{- /* 合并所有共同分类的文章，按发布时间从早到晚排列，忽略文章权重。 */ -}}
+    {{- $pages := first 0 . -}}
+    {{- range . -}}
+        {{- $pages = union $pages .RegularPages -}}
+    {{- end -}}
+    {{- $posts := (where (where $pages "Section" "blog") "Draft" false).ByPublishDate -}}
+    {{- if gt (len $posts) 1 -}}
+        {{- range $i, $post := $posts -}}
+            {{- if eq $post.RelPermalink $.RelPermalink -}}
+                <nav class="post-navigation" aria-label="同分类文章">
+                    {{- if gt $i 0 -}}
+                        {{- with index $posts (sub $i 1) -}}
+                            <a rel="prev" href="{{ .RelPermalink }}">
+                                <span><span aria-hidden="true">←</span> 上一篇</span>
+                                <strong>{{ .Title }}</strong>
+                            </a>
+                        {{- end -}}
+                    {{- end -}}
+                    {{- if lt (add $i 1) (len $posts) -}}
+                        {{- with index $posts (add $i 1) -}}
+                            <a rel="next" href="{{ .RelPermalink }}">
+                                <span>下一篇 <span aria-hidden="true">→</span></span>
+                                <strong>{{ .Title }}</strong>
+                            </a>
+                        {{- end -}}
+                    {{- end -}}
+                </nav>
+                {{- break -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

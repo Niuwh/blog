@@ -1,0 +1,47 @@
+{{- with .Site.Params.comments.giscus -}}
+<script
+    data-repo="{{ .repo }}"
+    data-repo-id="{{ .repoID }}"
+    data-category="{{ .category }}"
+    data-category-id="{{ .categoryID }}"
+    data-mapping="{{ .mapping }}"
+    data-strict="{{ .strict }}"
+    data-reactions-enabled="{{ .reactionsEnabled }}"
+    data-emit-metadata="{{ .emitMetadata }}"
+    data-input-position="{{ .inputPosition }}"
+    data-lang="{{ .lang }}"
+    data-loading="{{ .loading }}"
+>
+(() => {
+    const origin = 'https://giscus.app';
+    const source = document.currentScript;
+    const client = document.createElement('script');
+    const theme = () => document.documentElement.dataset.scheme === 'dark'
+        ? {{ .darkTheme }} : {{ .lightTheme }};
+
+    // 在客户端读取配置前选好主题，保留原有的懒加载与讨论映射。
+    Object.assign(client.dataset, source.dataset);
+    client.dataset.theme = theme();
+    client.src = origin + '/client.js';
+    client.crossOrigin = 'anonymous';
+    client.async = true;
+
+    function sync() {
+        client.dataset.theme = theme();
+        const frame = document.querySelector('iframe.giscus-frame');
+        frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: client.dataset.theme } } }, origin);
+    }
+
+    // 异步加载期间可能已切换主题。只在 iframe 首次就绪时补发，避免重复响应尺寸变化。
+    window.addEventListener('message', function ready(event) {
+        if (event.origin !== origin || !event.data?.giscus) return;
+        const frame = document.querySelector('iframe.giscus-frame');
+        if (!frame || event.source !== frame.contentWindow) return;
+        window.removeEventListener('message', ready);
+        sync();
+    });
+    window.addEventListener('onColorSchemeChange', sync);
+    source.after(client);
+})();
+</script>
+{{- end -}}

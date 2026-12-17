@@ -1,0 +1,32 @@
+{{- $id := printf "dynamic-%s" .File.UniqueID -}}
+{{- $text := strings.TrimSpace (.Plain | htmlUnescape | replaceRE `\s+` " ") -}}
+{{- $long := gt (strings.RuneCount $text) 160 -}}
+{{- $preview := replaceRE `https?://([^/\s\]]+)[^\s\]]*` "$1" $text -}}
+<li class="dynamic-item" data-year="{{ .Date.Format "2006" }}" data-month="{{ .Date.Format "01" }}">
+    <div class="dynamic-node">
+        <time class="dynamic-node--date" datetime="{{ .Date.Format "2006-01-02" }}">
+            {{- if .Params.pinned }}{{ .Date.Format "2006" }}<br>{{ .Date.Format "01-02" }}{{ else }}{{ .Date.Format "02" }} 日{{ end -}}
+        </time>
+    </div>
+    <article class="dynamic-card">
+        {{ if .Params.pinned }}
+        <h3 class="dynamic-card--title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ else }}
+        <h4 class="dynamic-card--title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+        {{ end }}
+        {{ partial "dynamic/meta" . }}
+        {{ if $long }}
+        <p class="dynamic-summary" hidden>{{ strings.Substr $preview 0 96 | strings.TrimSpace }}…</p>
+        {{ end }}
+        <div class="dynamic-card--content article-content dynamic-prose" id="{{ $id }}">{{ .Content }}</div>
+        {{ if $long }}
+        <button class="dynamic-fold" type="button" aria-expanded="true" aria-controls="{{ $id }}" hidden>
+            <span>{{ T "dynamic.expand" }}</span><span>{{ T "dynamic.collapse" }}</span>
+        </button>
+        {{ end }}
+        <footer class="dynamic-card--meta">
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "15:04" }}</time>
+            <a class="dynamic-card--more" href="{{ .RelPermalink }}">{{ T "dynamic.detail" }}{{ partial "helper/icon" "chevron-right" }}</a>
+        </footer>
+    </article>
+</li>

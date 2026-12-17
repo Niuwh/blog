@@ -1,0 +1,19 @@
+{{- $topics := slice -}}
+{{- range .Params.topics -}}
+    {{- with strings.TrimSpace . -}}
+        {{- $topics = $topics | append . -}}
+    {{- end -}}
+{{- end -}}
+{{- $mood := strings.TrimSpace (default "" .Params.mood) -}}
+{{- $location := strings.TrimSpace (default "" .Params.location) -}}
+{{- $weather := strings.TrimSpace (default "" .Params.weather) -}}
+{{- if or $topics $mood $location $weather -}}
+<div class="dynamic-meta">
+    {{- range uniq $topics }}
+    <a class="dynamic-meta__topic" href="{{ $.FirstSection.RelPermalink }}?topic={{ . }}" data-topic="{{ . }}" aria-label="查看标签「{{ . }}」的动态">#{{ . }}</a>
+    {{- end }}
+    {{- with $mood }}<span><span class="dynamic-meta__label">心情</span> {{ . }}</span>{{ end -}}
+    {{- with $location }}<span><span class="dynamic-meta__label">地点</span> {{ . }}</span>{{ end -}}
+    {{- with $weather }}<span><span class="dynamic-meta__label">天气</span> {{ . }}</span>{{ end }}
+</div>
+{{- end -}}

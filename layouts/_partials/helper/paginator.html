@@ -1,0 +1,6 @@
+{{- /* 动态先在完整时间线上筛选，再分批展示，跳过 Stack 在生成标题时的分页。 */ -}}
+{{- $result := slice -}}
+{{- if and (ne .Section "dynamic") (in (slice "home" "section" "taxonomy" "term") .Kind) -}}
+    {{- $result = .Paginate (partial "helper/pages.html" .) -}}
+{{- end -}}
+{{- return $result -}}

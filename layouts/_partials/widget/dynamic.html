@@ -4,7 +4,7 @@
 {{- if ne $context.Section "dynamic" -}}
     {{- $section := $context.Site.GetPage "section" "dynamic" -}}
     {{- if $section -}}
-        {{- $pages := first $limit (where $section.RegularPagesRecursive "Draft" "ne" true) -}}
+        {{- $pages := first $limit (partial "dynamic/pages" $section) -}}
         {{- if gt (len $pages) 0 -}}
         <section class="widget dynamic">
             <div class="widget-icon">{{ partial "helper/icon" "messages" }}</div>
@@ -13,7 +13,7 @@
                 {{- range $pages -}}
                 <li class="widget-dynamic--item">
                     <a href="{{ .RelPermalink }}" title="{{ .Title }}">
-                        <span class="widget-dynamic--title">{{ .Title }}</span>
+                        <span class="widget-dynamic--title">{{ if .Params.pinned }}<span class="dynamic-pin">置顶</span>{{ end }}{{ .Title }}</span>
                         <time class="widget-dynamic--date">{{ .Date | time.Format "2006-01-02" }}</time>
                     </a>
                 </li>

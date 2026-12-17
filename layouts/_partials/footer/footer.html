@@ -1,0 +1,17 @@
+{{- $year := int (now.Format "2006") -}}
+<footer class="site-footer">
+    <div class="footer-info">
+        <div class="copyright">
+            &copy; {{ with .Site.Params.footer.since }}{{ if lt (int .) $year }}{{ . }}–{{ end }}{{ end }}{{ $year }} {{ default .Site.Title .Site.Copyright }}
+        </div>
+        <div class="powerby">
+            {{ with .Site.Params.footer.customText }}<span>{{ . | safeHTML }}</span>{{ end }}
+            {{- $generator := `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>` -}}
+            {{- $theme := `<a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a>` -}}
+            {{- $designer := `<a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>` -}}
+            <span>{{ T "footer.builtWith" (dict "Generator" $generator) | safeHTML }}</span>
+            <span>{{ T "footer.designedBy" (dict "Theme" $theme "DesignedBy" $designer) | safeHTML }}</span>
+        </div>
+    </div>
+    {{ partial "site-age" . }}
+</footer>

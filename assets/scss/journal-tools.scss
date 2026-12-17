@@ -1,0 +1,143 @@
+// 目录和原生锚点使用同一套章节定位规则。
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.article-content) { scroll-behavior: smooth; }
+}
+.article-content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 24px; }
+.article-toc[hidden], .reading-tools[hidden], .reading-tools button[hidden] { display: none; }
+
+.article-page .right-sidebar.sticky { top: 22px; }
+.article-page .widget:has(.widget--toc) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 6px;
+    .widget-icon { display: flex; }
+    .widget-icon svg { width: 20px; height: 20px; }
+    .widget-title { margin: 0; }
+    .widget--toc { grid-column: 1 / -1; }
+}
+.article-page .widget--toc {
+    border: 1px solid var(--card-separator-color);
+    box-shadow: none;
+}
+.article-page .toc-nav {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    max-height: calc(100vh - 134px);
+    max-height: calc(100dvh - 134px);
+    color: var(--card-text-color-secondary);
+    font-size: 1.45rem;
+    line-height: 1.5;
+
+    ul { list-style: none; }
+    > ul, > ol { padding: 8px; }
+    li {
+        margin: 0;
+        padding: 0;
+        > ul, > ol { margin: 0; padding-inline-start: 12px; }
+    }
+    a {
+        display: block;
+        padding: 7px 10px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+        color: inherit;
+        &:hover, &:focus-visible { color: var(--accent-color-darker); text-decoration: underline; }
+        &[aria-current] {
+            color: var(--accent-color-darker);
+            background: var(--card-background-selected);
+            box-shadow: inset 3px 0 var(--accent-color);
+            font-weight: 600;
+        }
+    }
+}
+.reading-tools {
+    position: fixed;
+    right: calc(14px + env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 10;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--card-separator-color);
+        border-radius: 50%;
+        color: var(--accent-color);
+        background: var(--card-background);
+        box-shadow: 0 3px 14px rgba(18, 30, 45, .12);
+        cursor: pointer;
+        &:hover { background: var(--card-background-selected); }
+    }
+    svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+    }
+    .reading-open { color: var(--accent-color-text); background: var(--accent-color); }
+    .reading-open:hover { background: var(--accent-color-darker); }
+    @media (min-width: 1024px) {
+        right: 24px;
+        .reading-open { display: none; }
+    }
+}
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 3px;
+    border: 0;
+    appearance: none;
+    pointer-events: none;
+    background: transparent;
+    color: var(--accent-color);
+    &::-webkit-progress-bar { background: transparent; }
+    &::-webkit-progress-value { background: var(--accent-color); }
+    &::-moz-progress-bar { background: var(--accent-color); }
+}
+
+html:has(#reading-drawer[open]) { overflow: hidden; }
+#reading-drawer {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 60rem;
+    max-height: 75vh;
+    max-height: 75dvh;
+    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--card-background);
+    color: var(--card-text-color-main);
+    &:not([open]) { display: none; }
+    &[open] { display: flex; flex-direction: column; }
+    &::backdrop { background: rgba(13, 22, 30, .42); }
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4px 10px 10px;
+        border-block-end: 1px solid var(--card-separator-color);
+    }
+    h2 { margin: 0; font: 600 2rem/1.4 var(--journal-serif); }
+    button { background: var(--card-background-selected); box-shadow: none; border: 0; }
+    .toc-nav { min-height: 0; max-height: none; font-size: 1.6rem; }
+    .toc-nav a { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #reading-drawer[open] { animation: reading-drawer-in .18s ease-out; }
+    @keyframes reading-drawer-in { from { transform: translateY(12%); opacity: 0; } }
+}
+@media print {
+    .reading-tools { display: none; }
+}

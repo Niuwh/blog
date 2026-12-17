@@ -1,0 +1,21 @@
+<header class="journal-masthead">
+    <a class="journal-brand" href="{{ site.Home.RelPermalink }}">
+        <span class="journal-seal" aria-hidden="true">牛</span>
+        <span>{{ site.Params.author }}的博客</span>
+    </a>
+    <nav class="journal-nav" aria-label="主导航">
+        {{- $path := strings.TrimSuffix "/" .RelPermalink -}}
+        {{- range site.Menus.main -}}
+            {{- $url := .URL | relLangURL -}}
+            {{- $target := strings.TrimSuffix "/" $url -}}
+            {{- $current := eq $path $target -}}
+            {{- $inSection := and $target (hasPrefix $path (printf "%s/" $target)) -}}
+            <a href="{{ $url }}"{{ if $current }} aria-current="page"{{ else if $inSection }} aria-current="location"{{ end }}>{{ .Name }}</a>
+        {{- end -}}
+    </nav>
+    {{ if site.Params.colorScheme.toggle }}
+        <button id="dark-mode-toggle" class="journal-theme" type="button" aria-label="暗色模式" title="切换明暗主题">
+            {{ partial "helper/icon" "toggle-left" }}{{ partial "helper/icon" "toggle-right" }}
+        </button>
+    {{ end }}
+</header>

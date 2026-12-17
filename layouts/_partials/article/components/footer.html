@@ -7,4 +7,7 @@
         <span>{{ default .Site.Params.article.license.default .Params.license | markdownify }}</span>
     </section>
     {{ end }}
+    {{ if and .IsPage (eq .Section "blog") }}
+        {{ partial "article/components/post-navigation" . }}
+    {{ end }}
 </footer>

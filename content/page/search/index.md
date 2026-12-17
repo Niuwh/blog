@@ -1,7 +1,8 @@
 ---
 title: "搜索"
 slug: "search"
-layout: "search"    # 模板注明layout为search才能
+layout: "search"
+description: "按关键词搜索牛伟豪的技术文章和生活动态。"
 outputs:
     - html
     - json

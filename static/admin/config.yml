@@ -29,22 +29,24 @@ collections:
     label: "动态"
     label_singular: "动态"
     description: "短动态，配图配视频，跟朋友圈一样"
-    folder: "content/dynamic/2026"          # 落到 content/dynamic/2026/
+    folder: "content/dynamic"
+    filter: {field: "type", value: "dynamic"}  # 排除栏目的 _index.md
     create: true
     delete: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"   # 自动 2026-08-29-xxx
-    # === 这一行是关键: 让 Decap 输出 Page Bundle 结构 (folder/index.md) ===
-    path: "{{slug}}/index"
+    # 保持年份 / 日期加标题 / index.md 的页面包结构，图片与正文同目录。
+    path: "{{year}}/{{slug}}/index"
     extension: "md"
     format: "toml-frontmatter"              # 跟现有 md 保持一致（+++）
     frontmatter_delimiter: ["+++", "+++"]
     media_folder: ""                        # 关键：图片/视频放在 md 同级
     public_folder: ""
     fields:
+      - {name: "type", widget: "hidden", default: "dynamic"}
       - name: "title"
         label: "标题"
         widget: "string"
-        hint: "一句话讲清楚这条在聊啥，留空会用日期"
+        hint: "用一句话概括这条动态"
       - name: "date"
         label: "发布时间"
         widget: "datetime"
@@ -73,3 +75,18 @@ collections:
         label: "正文"
         widget: "markdown"
         hint: "用 Markdown 写。点击工具栏的图片/视频按钮上传，会自动放在本目录。"
+      - name: "topics"
+        label: "动态标签"
+        widget: "list"
+        required: false
+        hint: "例如生活、学习。每项填写一个标签，无需加 # 号。"
+        field: {name: "topic", label: "标签", widget: "string"}
+      - {name: "mood", label: "心情", widget: "string", required: false, hint: "可以写一小段文字，也可以只填表情。"}
+      - {name: "location", label: "地点", widget: "string", required: false}
+      - {name: "weather", label: "天气", widget: "string", required: false}
+      - name: "pinned"
+        label: "置顶动态"
+        widget: "boolean"
+        required: false
+        default: false
+        hint: "置顶动态优先展示，多条置顶按发布时间从新到旧排列。"

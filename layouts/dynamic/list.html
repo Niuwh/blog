@@ -1,75 +1,48 @@
 {{ define "body-class" }}article-page{{ end }}
 
 {{ define "main" }}
-{{- $pages := where .RegularPagesRecursive "Draft" "ne" true -}}
-
+{{- $pages := partial "dynamic/pages" . -}}
 <header class="section-card dynamic-header">
     <div class="section-details">
-        <h3 class="section-count">{{ T "dynamic.count" (len $pages) }}</h3>
         <h1 class="section-term">{{ .Title }}</h1>
-        {{ with .Description }}<h2 class="section-description">{{ . }}</h2>{{ end }}
+        {{ with .Description }}<p class="section-description">{{ . }}</p>{{ end }}
     </div>
-    <div class="dynamic-header--icon">{{ partial "helper/icon" "messages" }}</div>
+    <span class="dynamic-count" role="status">{{ T "dynamic.count" (len $pages) }}</span>
 </header>
 
 {{ with $pages }}
-    {{- $paginator := $.Paginate . -}}
-    <div class="dynamic-timeline">
-        {{- range $paginator.Pages.GroupByDate "2006" }}
-        <section class="dynamic-year">
-            <h2 class="dynamic-year--label"><span>{{ .Key }}</span></h2>
-
+<div class="dynamic-timeline" data-limit="{{ default 10 $.Params.pageSize }}">
+    <form class="dynamic-filters" aria-label="筛选动态" hidden>
+        <select name="year" aria-label="年份"><option value="">全部年份</option></select>
+        <select name="month" aria-label="月份"><option value="">全部月份</option></select>
+        <select name="topic" aria-label="标签"><option value="">全部标签</option></select>
+        <button type="reset">重置</button>
+    </form>
+    {{- $pinned := where . "Params.pinned" true }}
+    {{ with $pinned }}
+    <section class="dynamic-group dynamic-pinned">
+        <h2 class="dynamic-group-title">置顶动态</h2>
+        <ol class="dynamic-list">
+            {{ range . }}{{ partial "dynamic/card" . }}{{ end }}
+        </ol>
+    </section>
+    {{ end }}
+    {{ range (. | complement $pinned).GroupByDate "2006" }}
+    <section class="dynamic-group dynamic-year">
+        <h2 class="dynamic-group-title">{{ .Key }} 年</h2>
+        {{ range .Pages.GroupByDate "1" }}
+        <section class="dynamic-month">
+            <h3 class="dynamic-month-title">{{ .Key }} 月</h3>
             <ol class="dynamic-list">
-                {{- range .Pages }}
-                {{- /* 长文判定放在构建期，避免用 JS 量高度导致布局抖动。
-                       用 RuneCount 而不是 len：中文在 UTF-8 里占 3 字节，len 会算错。 */ -}}
-                {{- $long := gt (strings.RuneCount .Plain) 160 -}}
-                {{- $foldID := printf "dyn-fold-%s" .File.UniqueID -}}
-                <li class="dynamic-item{{ if $long }} dynamic-item--long{{ end }}">
-                    <div class="dynamic-node">
-                        <time class="dynamic-node--date" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{- .Date | time.Format "01-02" -}}
-                        </time>
-                    </div>
-
-                    <article class="dynamic-card">
-                        <h3 class="dynamic-card--title">
-                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                        </h3>
-
-                        {{- if $long }}
-                        <input class="dynamic-fold" type="checkbox" id="{{ $foldID }}">
-                        {{- end }}
-
-                        {{- with .Content }}
-                        <div class="dynamic-card--content article-content">
-                            {{ . }}
-                        </div>
-                        {{- end }}
-                        {{- if $long }}
-                        <label class="dynamic-fold--btn" for="{{ $foldID }}">
-                            <span class="is-more">{{ T "dynamic.expand" }}</span>
-                            <span class="is-less">{{ T "dynamic.collapse" }}</span>
-                        </label>
-                        {{- end }}
-
-                        <footer class="dynamic-card--meta">
-                            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-                                {{- .Date | time.Format "15:04" -}}
-                            </time>
-                            <a class="dynamic-card--more" href="{{ .RelPermalink }}">
-                                {{ T "dynamic.detail" }}{{ partial "helper/icon" "chevron-right" }}
-                            </a>
-                        </footer>
-                    </article>
-                </li>
-                {{- end }}
+                {{ range .Pages }}{{ partial "dynamic/card" . }}{{ end }}
             </ol>
         </section>
-        {{- end }}
-    </div>
-
-    {{- partial "pagination.html" $ -}}
+        {{ end }}
+    </section>
+    {{ end }}
+    <p class="dynamic-no-results" hidden>没有符合条件的动态，试试其他时间或标签。</p>
+    <button type="button" class="dynamic-more" hidden>加载更多</button>
+</div>
 {{ else }}
     <div class="dynamic-empty">
         {{ partial "helper/icon" "messages" }}
@@ -79,5 +52,4 @@
 
 {{ partialCached "footer/footer" . }}
 {{ end }}
-
 {{ define "right-sidebar" }}{{ end }}

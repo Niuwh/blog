@@ -1,0 +1,96 @@
+{{ define "body-class" }}journal-archives{{ end }}
+{{ define "main" }}
+{{- /* 和侧栏归档使用同一批技术文章。仅统计这些文章实际用到的分类、标签。 */ -}}
+{{- $posts := (partial "helper/pages.html" .Site.Home).ByDate.Reverse -}}
+{{- $years := $posts.GroupByDate "2006" -}}
+{{- $categories := slice -}}
+{{- $tags := slice -}}
+{{- range .Site.Taxonomies.categories.Alphabetical -}}
+    {{- $count := len (intersect $posts .Pages) -}}
+    {{- if $count }}{{ $categories = $categories | append (dict "term" .Page "count" $count) }}{{ end -}}
+{{- end -}}
+{{- range .Site.Taxonomies.tags.Alphabetical -}}
+    {{- if intersect $posts .Pages }}{{ $tags = $tags | append .Page }}{{ end -}}
+{{- end -}}
+<header class="archive-heading">
+    <div>
+        <h1>文章归档</h1>
+        <p>
+            {{ len $posts }} 篇文章
+            {{ if gt (len $years) 1 }}<a href="#years">跨 {{ len $years }} 年</a>{{ end }}
+            {{ with $categories }}<a href="#categories">{{ len . }} 个分类</a>{{ end }}
+            {{ with $tags }}<a href="#tags">{{ len . }} 个标签</a>{{ end }}
+        </p>
+    </div>
+    {{ with site.GetPage "/page/search" }}
+    <a href="{{ .RelPermalink }}">{{ partial "helper/icon" "search" }}搜索文章</a>
+    {{ end }}
+</header>
+
+{{ if $posts }}
+<div class="journal-split archive-layout">
+    <div class="archive-timeline">
+        {{ range $years }}
+        <section class="archive-year" id="{{ .Key }}">
+            <h2><a href="#{{ .Key }}">{{ .Key }} 年</a><span>{{ len .Pages }} 篇</span></h2>
+            <ol>
+                {{ range .Pages }}
+                <li>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01 / 02" }}</time>
+                    <article>
+                        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                        {{ with .Description }}<p>{{ . | plainify | truncate 80 }}</p>{{ end }}
+                        {{ with .GetTerms "categories" }}
+                        <div class="archive-post-categories">
+                            {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+                        </div>
+                        {{ end }}
+                    </article>
+                </li>
+                {{ end }}
+            </ol>
+        </section>
+        {{ end }}
+    </div>
+    <aside class="journal-index" aria-label="归档索引">
+        {{ if gt (len $years) 1 }}
+        <nav id="years" aria-label="按年份跳转">
+            <h2>年份</h2>
+            <div class="archive-links">
+                {{ range $years }}<a href="#{{ .Key }}">{{ .Key }}</a>{{ end }}
+            </div>
+        </nav>
+        {{ end }}
+        {{ with $categories }}
+        <nav id="categories" aria-label="按分类浏览">
+            <h2>分类</h2>
+            <ul class="archive-categories">
+                {{ range . }}
+                <li>
+                    <a href="{{ .term.RelPermalink }}">
+                        {{ partial "helper/icon" "folder" }}
+                        <span>{{ .term.LinkTitle }}</span>
+                        <small>{{ .count }} 篇</small>
+                        {{ partial "helper/icon" "chevron-right" }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </nav>
+        {{ end }}
+        {{ with $tags }}
+        <nav id="tags" aria-label="按标签浏览">
+            <h2>标签</h2>
+            <div class="archive-links">
+                {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+            </div>
+        </nav>
+        {{ end }}
+    </aside>
+</div>
+{{ else }}
+    <p>还没有发布技术文章。</p>
+{{ end }}
+{{ partialCached "footer/footer" . }}
+{{ end }}
+{{ define "right-sidebar" }}{{ end }}

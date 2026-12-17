@@ -1,0 +1,17 @@
+{{- /* 首屏先确定颜色。浏览器禁止持久化时仍跟随站点默认值。 */ -}}
+<script>
+(() => {
+    const root = document.documentElement;
+    let preference = {{ .Site.Params.colorScheme.default | default "auto" }};
+    {{ if .Site.Params.colorScheme.toggle }}
+    try {
+        const saved = localStorage.getItem('StackColorScheme');
+        if (['auto', 'dark', 'light'].includes(saved)) preference = saved;
+    } catch {}
+    {{ end }}
+    root.dataset.preference = preference;
+    root.dataset.scheme = preference === 'auto'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : preference;
+})();
+</script>

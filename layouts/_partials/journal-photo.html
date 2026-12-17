@@ -1,0 +1,15 @@
+{{- /* 封面独立于文章资源。保留原始比例，按需生成不同宽度的 WebP。 */ -}}
+{{- $hero := . -}}
+{{- with resources.Get .cover -}}
+    {{- $cover := . -}}
+    {{- $srcset := slice -}}
+    {{- $default := $cover.Resize (printf "%dx webp q85" (math.Min 768 $cover.Width | int)) -}}
+    {{- range slice 480 768 1280 1920 -}}
+        {{- $image := $cover.Resize (printf "%dx webp q85" (math.Min . $cover.Width | int)) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $image.RelPermalink $image.Width) -}}
+        {{- if ge . $cover.Width }}{{ break }}{{ end -}}
+    {{- end -}}
+    <img class="journal-cover" src="{{ $default.RelPermalink }}" srcset="{{ delimit $srcset ", " }}"
+        sizes="(max-width: 759px) 92vw, (max-width: 1159px) 51vw, 604px"
+        width="{{ $cover.Width }}" height="{{ $cover.Height }}" fetchpriority="high" alt="{{ $hero.alt }}">
+{{- end -}}

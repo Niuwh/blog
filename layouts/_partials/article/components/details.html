@@ -4,9 +4,8 @@
     {{ if $Page.Params.categories }}
     <header class="article-category">
         {{ range ($Page.GetTerms "categories") }}
-        {{ $color := partial "helper/color-from-str" .LinkTitle }}
-        {{ $BackgroundColor := default $color.BackgroundColor .Params.style.background }}
-        {{ $TextColor := default $color.TextColor .Params.style.color }}
+        {{ $BackgroundColor := default "var(--card-background-selected)" .Params.style.background }}
+        {{ $TextColor := default "var(--accent-color)" .Params.style.color }}
         <a href="{{ .RelPermalink }}"
             style="background-color: {{ $BackgroundColor | safeCSS }}; color: {{ $TextColor | safeCSS }};">
             {{ .LinkTitle }}
@@ -53,17 +52,29 @@
             <!-- 将模板中的footer.html的最近更新于移到头部，新增一个图标new.svg -->
             {{- if ne $Page.Lastmod $Page.Date -}}
             {{ partial "helper/icon" "new" }}
-            <time class="article-time--published" datetime='{{ $Page.Date.Format "2006-01-02T15:04:05Z07:00" }}'>
+            <time class="article-time--updated" datetime='{{ $Page.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}'>
                 {{ T "article.lastUpdatedOn" }} {{$Page.Lastmod | time.Format
                 $Page.Site.Params.dateFormat.lastUpdated}}
             </time>
             {{- end -}}
 
             {{ if $showReadingTime }}
+            {{ if and (not $IsList) $Page.IsPage (eq $Page.Section "blog") }}
+            {{- /* 去掉 Chroma 行号。中日韩文字逐字计，英文、数字和代码标识符按词计。 */ -}}
+            {{- $text := $Page.Content | replaceRE `<span class="lnt?">[0-9]+\s*</span>` "" | plainify | htmlUnescape -}}
+            {{- $words := len (findRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]|[\p{Latin}\p{N}_]+` $text) -}}
+            {{- $minutes := math.Max 1 (math.Ceil (div $words 300.0)) | int -}}
+            <span class="article-reading-stats">
+                {{ partial "helper/icon" "clock" }}
+                <span>{{ $words }} 字</span>
+                <time class="article-time--reading" datetime="PT{{ $minutes }}M">预计阅读 {{ $minutes }} 分钟</time>
+            </span>
+            {{ else }}
             {{ partial "helper/icon" "clock" }}
             <time class="article-time--reading">
                 {{ T "article.readingTime" $Page.ReadingTime }}
             </time>
+            {{ end }}
             {{ end }}
         </div>
         {{ end }}

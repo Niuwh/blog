@@ -1,0 +1,7 @@
+{{- with .Site.Params.footer.hugoStart -}}
+    {{- $start := time.AsTime . -}}
+    <span class="site-age">
+        <span class="site-age__start">Hugo 版始于 <time datetime="{{ $start.Format "2006-01-02" }}">{{ $start.Format "2006 年 1 月 2 日" }}</time></span>
+        <span class="site-age__elapsed" hidden></span>
+    </span>
+{{- end -}}

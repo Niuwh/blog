@@ -14,10 +14,3 @@
   avatar: https://www.heysifei.com/logo
   description: 这是一个非常牛逼的博客
   weight: 1
-
-- name: 牛伟豪的博客（占位）
-  url: https://blog.niuwh.cn
-  avatar: https://blog.niuwh.cn/favicon.ico
-  description: 我自己的主页，互链示例。
-  weight: 99
-

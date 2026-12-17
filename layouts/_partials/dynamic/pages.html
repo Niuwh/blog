@@ -1,0 +1,4 @@
+{{- /* 仅取本次构建中可访问的动态，保留 Hugo 的草稿预览行为。 */ -}}
+{{- $pages := where .RegularPagesRecursive.ByDate.Reverse "RelPermalink" "ne" "" -}}
+{{- $pinned := where $pages "Params.pinned" true -}}
+{{- return (union $pinned $pages) -}}

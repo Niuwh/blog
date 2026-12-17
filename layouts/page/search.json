@@ -1,0 +1,27 @@
+{{- $pages := partial "helper/pages.html" .Site.Home -}}
+{{- with site.GetPage "/dynamic" -}}
+    {{- $pages = union $pages .RegularPagesRecursive -}}
+{{- end -}}
+{{- $result := slice -}}
+
+{{- range $pages -}}
+    {{- /* 去掉 Chroma 的行号列，保留代码正文供搜索。 */ -}}
+    {{- $text := .Content | replaceRE `<span class="lnt">[0-9]+\s*</span>` "" | plainify -}}
+    {{- if eq .Section "dynamic" -}}
+        {{- range .Params.topics -}}
+            {{- with strings.TrimSpace . -}}
+                {{- $text = printf "%s #%s" $text . -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $data := dict "title" .Title "date" .Date "permalink" .RelPermalink "content" $text -}}
+
+    {{- $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+    {{- if $image -}}
+        {{- $data = merge $data (dict "image" $image.Permalink) -}}
+    {{- end -}}
+
+    {{- $result = $result | append $data -}}
+{{- end -}}
+
+{{ jsonify $result }}

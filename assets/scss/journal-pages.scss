@@ -1,0 +1,234 @@
+// 归档和关于页共用正文宽度与索引样式。
+.journal-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(265px, 29%);
+    align-items: start;
+    gap: clamp(36px, 6vw, 84px);
+    color: var(--card-text-color-main);
+    overflow-wrap: anywhere;
+}
+
+.journal-index {
+    display: grid;
+    gap: 26px;
+
+    h2 {
+        margin: 0 0 12px;
+        font: 600 2.1rem/1.5 var(--journal-serif);
+    }
+    ul { list-style: none; padding: 0; margin: 0; }
+    nav { scroll-margin-top: 20px; }
+}
+
+.archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 6px 22px;
+    border-bottom: 1px solid var(--card-separator-color);
+
+    h1 {
+        margin: 0;
+        font: 600 clamp(3rem, 3.2vw, 4rem)/1.3 var(--journal-serif);
+        color: var(--card-text-color-main);
+    }
+    p { margin: 9px 0 0; font-size: 1.5rem; }
+    p a {
+        color: inherit;
+        white-space: nowrap;
+        &::before { content: "·"; margin: 0 8px 0 4px; }
+        &:hover { text-decoration: underline; text-underline-offset: 4px; }
+    }
+    > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--card-separator-color);
+        background: var(--card-background);
+        padding: 10px 14px;
+        font-size: 1.45rem;
+        border-radius: 6px;
+        &:hover { background: var(--card-background-selected); }
+    }
+    svg { width: 18px; height: 18px; }
+}
+
+.archive-year {
+    scroll-margin-top: 24px;
+
+    & + & { margin-top: 32px; }
+    h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 0 0 20px;
+        font: 600 2.6rem/1.3 var(--journal-serif);
+        a { color: inherit; }
+        span { color: var(--card-text-color-tertiary); font: 1.4rem var(--base-font-family); }
+    }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: 86px 1fr; }
+    time {
+        padding-top: 5px;
+        font: 1.45rem/1.65 var(--code-font-family);
+        color: var(--card-text-color-tertiary);
+        white-space: nowrap;
+    }
+    article {
+        position: relative;
+        padding: 0 0 32px 24px;
+        border-left: 1px solid var(--card-separator-color);
+        &::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: -5px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 0 5px var(--body-background);
+        }
+    }
+    li:last-child article { padding-bottom: 4px; border-color: transparent; }
+    h3 {
+        margin: 0;
+        font: 600 clamp(2rem, 2vw, 2.35rem)/1.45 var(--journal-serif);
+        a { color: inherit; }
+    }
+    p {
+        margin: 8px 0;
+        color: var(--card-text-color-secondary);
+        font-size: 1.5rem;
+        line-height: 1.8;
+    }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.archive-post-categories, .archive-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.archive-post-categories { margin-top: 9px; font-size: 1.38rem; }
+.archive-links a {
+    padding: 6px 10px;
+    background: var(--card-background-selected);
+    border-radius: 5px;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    &:hover { background: var(--accent-color); color: var(--accent-color-text); }
+}
+
+.archive-categories {
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+    li + li { border-top: 1px solid var(--card-separator-color); }
+    a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px;
+        color: inherit;
+        &:hover { background: var(--card-background-selected); }
+        &:focus-visible { outline-offset: -3px; }
+    }
+    small { margin-left: auto; white-space: nowrap; color: var(--card-text-color-tertiary); }
+    svg { color: var(--accent-color); width: 17px; height: 17px; flex-shrink: 0; }
+}
+
+.about-intro {
+    text-align: center;
+    color: var(--card-text-color-main);
+    border-bottom: 1px solid var(--card-separator-color);
+    padding: 12px 0 28px;
+
+    .about-avatar { display: block; margin: 0 auto 16px; border-radius: 50%; }
+    h1 {
+        margin: 0;
+        font: 600 clamp(3.6rem, 4.1vw, 5.2rem)/1.25 "STKaiti", "KaiTi", var(--journal-serif);
+        letter-spacing: .08em;
+        text-indent: .08em;
+    }
+    .about-name {
+        font-size: 1.5rem;
+        color: var(--accent-color);
+        letter-spacing: .12em;
+        margin: 5px 0 0;
+    }
+    .about-subtitle { margin: 16px 0 0; line-height: 1.7; color: var(--card-text-color-secondary); }
+    .journal-links { justify-content: center; margin-top: 10px; gap: 6px 24px; }
+}
+.about-story {
+    line-height: 1.95;
+    font-size: clamp(1.63rem, 1.45vw, 1.8rem);
+
+    h2 { margin: 34px 0 14px; font: 600 2.55rem/1.4 var(--journal-serif); }
+    h2:first-child { margin-top: 0; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+    a { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.about-schools {
+    margin: 0;
+    padding-left: 5px;
+    div {
+        position: relative;
+        padding: 0 0 20px 20px;
+        border-left: 1px solid var(--card-separator-color);
+        &::before {
+            position: absolute;
+            content: '';
+            top: 6px;
+            left: -4px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+    }
+    div:last-child { padding-bottom: 0; border-color: transparent; }
+    dt { font-size: 1.35rem; color: var(--card-text-color-tertiary); }
+    dd { margin: 5px 0 0; line-height: 1.6; }
+    dd span { display: block; font-size: 1.4rem; color: var(--card-text-color-secondary); }
+}
+.about-projects {
+    li {
+        padding: 14px 0;
+        border-top: 1px solid var(--card-separator-color);
+    }
+    a {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 600;
+        &:hover { text-decoration: underline; text-underline-offset: 4px; }
+    }
+    p { margin: 6px 0 0; font-size: 1.4rem; color: var(--card-text-color-secondary); line-height: 1.7; }
+}
+
+@media (max-width: 759px) {
+    .journal-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .about-intro { padding: 4px 0 18px; }
+    .about-intro .about-subtitle { font-size: 1.5rem; }
+    .about-story h2 { font-size: 2.25rem; }
+    .archive-heading {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding-bottom: 18px;
+        > div { display: contents; }
+    }
+    .archive-heading p { grid-column: 1 / -1; margin: 0; font-size: 1.4rem; }
+    .archive-heading p a::before { margin: 0 4px 0 0; }
+    .archive-heading > a { grid-area: 1 / 2; padding: 9px 10px; gap: 5px; font-size: 1.35rem; }
+    .archive-year li { grid-template-columns: 62px minmax(0, 1fr); }
+    .archive-year time { font-size: 1.23rem; }
+    .archive-year article { padding-left: 16px; padding-bottom: 24px; }
+    .journal-index { padding-top: 20px; border-top: 1px solid var(--card-separator-color); }
+}

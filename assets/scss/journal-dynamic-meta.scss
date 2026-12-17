@@ -1,0 +1,31 @@
+.dynamic-card > .dynamic-meta {
+    margin-block-start: var(--spacing-md);
+    padding-inline: var(--card-padding);
+}
+
+.dynamic-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    > * { min-width: 0; }
+    &__label { color: var(--card-text-color-tertiary); }
+
+    &__topic {
+        padding: 3px 8px;
+        border-radius: 4px;
+        color: var(--accent-color);
+        background-color: var(--card-background-selected);
+
+        &:hover, &:focus-visible {
+            color: var(--accent-color-darker);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+    }
+}

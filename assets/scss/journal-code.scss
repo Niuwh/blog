@@ -1,0 +1,141 @@
+// 行内代码仍由 journal-shell 控制，代码块与 Chroma 行号表共用下列配色。
+.article-content {
+    --pre-background-color: #f7f8fa;
+    --pre-text-color: #293640;
+    --syntax-comment: #606976;
+    --syntax-keyword: #325c8b;
+    --syntax-name: #376742;
+    --syntax-string: #94501b;
+    --syntax-number: #714891;
+    --syntax-operator: #914167;
+    --syntax-error: #9f3346;
+    --syntax-line: #e8eff7;
+}
+
+:root[data-scheme="dark"] .article-content {
+    --pre-background-color: #202831;
+    --pre-text-color: #dbe4ec;
+    --syntax-comment: #9eafbf;
+    --syntax-keyword: #91c7ea;
+    --syntax-name: #b9d992;
+    --syntax-string: #ffcf87;
+    --syntax-number: #d7b5ff;
+    --syntax-operator: #ffa6ad;
+    --syntax-error: #ff9696;
+    --syntax-line: #303e4e;
+}
+
+// Stack 同时给外层 div.chroma 和内层 pre.chroma 上色。
+:root .article-content .chroma {
+    color: var(--pre-text-color);
+    background-color: var(--pre-background-color);
+
+    .hl { background-color: var(--syntax-line); }
+    .lntable { font-size: inherit; }
+    .ln, .lnt { color: var(--syntax-comment); }
+    :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf, .gu) { color: var(--syntax-comment); }
+    :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .no) { color: var(--syntax-keyword); }
+    :is(.na, .nc, .nd, .ne, .nf, .nx, .gi) { color: var(--syntax-name); }
+    :is(.ld, .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss) { color: var(--syntax-string); }
+    :is(.l, .se, .m, .mb, .mf, .mh, .mi, .il, .mo) { color: var(--syntax-number); }
+    :is(.o, .ow, .nt) { color: var(--syntax-operator); }
+    :is(.err, .gd, .gr) { color: var(--syntax-error); }
+    :is(.n, .nb, .bp, .ni, .fm, .nl, .nn, .py, .nv, .vc, .vg, .vi, .vm, .p) { color: var(--pre-text-color); }
+}
+
+.article-content .highlight.code-panel {
+    --code-inset: clamp(12px, 2vw, 22px);
+    margin: 1.5em 0;
+    padding: 0;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+    scroll-margin-top: 24px;
+
+    button {
+        flex-shrink: 0;
+        font-size: 1.35rem;
+        line-height: 1.5;
+        color: var(--accent-color-darker);
+        background: none;
+        border: 0;
+        cursor: pointer;
+        &:hover { color: var(--accent-color-text); background: var(--accent-color); }
+        &:focus-visible { outline-offset: -3px; }
+    }
+    .code-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 4px 8px 4px var(--code-inset);
+        color: var(--card-text-color-secondary);
+        background: var(--card-background-selected);
+        border-block-end: 1px solid var(--card-separator-color);
+        font: 1.32rem/1.5 var(--base-font-family);
+    }
+    .code-language {
+        color: var(--accent-color-darker);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .code-filename {
+        font-family: var(--code-font-family);
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+    .code-length { margin-inline-start: auto; white-space: nowrap; }
+    .code-copy {
+        margin-inline-start: auto;
+        padding: 6px 10px;
+        border-radius: 5px;
+        background: var(--card-background);
+    }
+    .code-length + .code-copy { margin-inline-start: 0; }
+    .code-body {
+        padding: 14px var(--code-inset);
+        font-size: 1.5rem;
+        line-height: 1.65;
+        &.is-folded .code-overflow,
+        &.is-folded .code-overflow ~ * { display: none; }
+    }
+    pre { margin: 0; padding: 0; width: auto; line-height: inherit; }
+    .lntd:first-child { flex-shrink: 0; }
+    .lntd:last-child { flex: 1; }
+    .lnt { padding-inline: 0 10px; }
+    .code-fold {
+        display: block;
+        width: 100%;
+        border-block-start: 1px solid var(--card-separator-color);
+        padding: 10px;
+        background: var(--card-background-selected);
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            vertical-align: 3px;
+            margin-left: 9px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+        }
+        &[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: 0; }
+    }
+    @media (max-width: 600px) {
+        .code-header { gap: 8px; }
+        .code-body { font-size: 1.4rem; }
+        .code-filename + .code-length { display: none; }
+        .code-filename + .code-length + .code-copy { margin-inline-start: auto; }
+        .code-copy { min-height: 36px; }
+    }
+}
+@media print {
+    .article-content .highlight.code-panel {
+        .code-copy, .code-fold { display: none; }
+        .code-body.is-folded .code-overflow,
+        .code-body.is-folded .code-overflow ~ * { display: revert; }
+    }
+}

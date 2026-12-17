@@ -1,0 +1,25 @@
+<dialog class="dynamic-viewer" aria-label="动态图片浏览" aria-describedby="viewer-caption">
+    <div class="viewer-bar">
+        <span class="viewer-counter" aria-live="polite" aria-atomic="true"></span>
+        <a class="viewer-original" target="_blank" rel="noopener">原图</a>
+        <button type="button" class="viewer-zoom" aria-label="放大图片" title="放大图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="viewer-plus" d="M10 7v6"/>
+            </svg>
+        </button>
+        <button type="button" class="viewer-close" aria-label="关闭图片" title="关闭图片" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+    </div>
+    <div class="viewer-stage">
+        <img alt="" draggable="false">
+        <span class="viewer-error" role="status" hidden>图片加载失败，可尝试打开原图</span>
+    </div>
+    <button type="button" class="viewer-prev" aria-label="上一张" title="上一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="viewer-next" aria-label="下一张" title="下一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <div class="viewer-caption" id="viewer-caption" aria-live="polite"></div>
+</dialog>

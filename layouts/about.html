@@ -1,0 +1,58 @@
+{{ define "body-class" }}journal-about{{ end }}
+{{ define "main" }}
+<header class="about-intro">
+    {{ with resources.Get "images/about/avatar.webp" }}
+        {{ $avatar := .Fill "192x192 Center webp q86" }}
+        <img class="about-avatar" src="{{ $avatar.RelPermalink }}" width="96" height="96" alt="">
+    {{ end }}
+    <h1>{{ site.Params.author }}</h1>
+    {{ with .Params.nameEn }}<p class="about-name">{{ . }}</p>{{ end }}
+    {{ with .Params.subtitle }}<p class="about-subtitle">{{ . }}</p>{{ end }}
+    <div class="journal-links">
+        {{ range .Params.contacts }}
+            <a href="{{ .url }}">{{ partial "helper/icon" .icon }}{{ .label }}</a>
+        {{ end }}
+    </div>
+</header>
+
+<div class="journal-split about-layout">
+    <article class="about-story">{{ .Content }}</article>
+    <aside class="journal-index" aria-label="个人信息">
+        {{ with .Params.education }}
+        <section>
+            <h2>求学经历</h2>
+            <dl class="about-schools">
+                {{ range . }}
+                <div>
+                    <dt>{{ .stage }}</dt>
+                    <dd>{{ .school }}{{ with .major }}<span>{{ . }}</span>{{ end }}</dd>
+                </div>
+                {{ end }}
+            </dl>
+        </section>
+        {{ end }}
+        {{ with .Params.projects }}
+        <section>
+            <h2>我的作品</h2>
+            <ul class="about-projects">
+                {{ range . }}
+                    {{ $project := . }}
+                    {{ $url := .url }}
+                    {{ with .page }}{{ with site.GetPage . }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+                    {{ with $url }}
+                    <li>
+                        <a href="{{ . }}">{{ $project.title }} <span aria-hidden="true">↗</span></a>
+                        <p>{{ $project.description }}</p>
+                    </li>
+                    {{ end }}
+                {{ end }}
+            </ul>
+        </section>
+        {{ end }}
+    </aside>
+</div>
+
+{{ if ne .Params.comments false }}{{ partial "comments/include" . }}{{ end }}
+{{ partialCached "footer/footer" . }}
+{{ end }}
+{{ define "right-sidebar" }}{{ end }}
